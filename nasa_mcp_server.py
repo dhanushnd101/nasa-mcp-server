@@ -11,7 +11,7 @@ from api.nasa import get_apod, search_image
 mcp = FastMCP()
 
 @mcp.tool("get_apod", description="Fetch the Astronomy Picture of the Day (APOD) from NASA API.")
-def get_apod_handler(data: str = None):
+def get_apod_handler(date: str = None):
     """Handle the get_apod tool request.
 
     Args:
@@ -20,7 +20,7 @@ def get_apod_handler(data: str = None):
     Returns:
         str: JSON string of APOD data or error message.
     """
-    result = get_apod(data)
+    result = get_apod(date=date)
     if result:
         return json.dumps(result, indent=4)
     else:
